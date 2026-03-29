@@ -85,6 +85,8 @@ fn provider_for(base_url: String) -> ModelProviderInfo {
         env_http_headers: None,
         request_max_retries: Some(0),
         stream_max_retries: Some(0),
+        stream_retry_delay_ms: None,
+        stream_retry_backoff: crate::model_provider_info::StreamRetryBackoff::Exponential,
         stream_idle_timeout_ms: Some(5_000),
         websocket_connect_timeout_ms: None,
         requires_openai_auth: false,

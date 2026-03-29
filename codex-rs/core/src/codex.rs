@@ -348,7 +348,6 @@ use crate::turn_timing::TurnTimingState;
 use crate::turn_timing::record_turn_ttfm_metric;
 use crate::turn_timing::record_turn_ttft_metric;
 use crate::unified_exec::UnifiedExecProcessManager;
-use crate::util::backoff;
 use crate::windows_sandbox::WindowsSandboxLevelExt;
 use codex_async_utils::OrCancelExt;
 use codex_git_utils::get_git_repo_root;
@@ -6427,10 +6426,9 @@ async fn run_sampling_request(
         if retries < max_retries {
             retries += 1;
             let delay = match &err {
-                CodexErr::Stream(_, requested_delay) => {
-                    requested_delay.unwrap_or_else(|| backoff(retries))
-                }
-                _ => backoff(retries),
+                CodexErr::Stream(_, requested_delay) => requested_delay
+                    .unwrap_or_else(|| turn_context.provider.stream_retry_delay(retries)),
+                _ => turn_context.provider.stream_retry_delay(retries),
             };
             warn!(
                 "stream disconnected - retrying sampling request ({retries}/{max_retries} in {delay:?})...",

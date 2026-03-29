@@ -4265,6 +4265,8 @@ env_key = "OPENAI_API_KEY"
 wire_api = "responses"
 request_max_retries = 4            # retry failed HTTP requests
 stream_max_retries = 10            # retry dropped SSE streams
+stream_retry_delay_ms = 500        # 500ms between reconnect attempts
+stream_retry_backoff = "fixed"     # keep retry delay constant
 stream_idle_timeout_ms = 300000    # 5m idle timeout
 websocket_connect_timeout_ms = 15000
 
@@ -4320,6 +4322,8 @@ model_verbosity = "high"
         env_http_headers: None,
         request_max_retries: Some(4),
         stream_max_retries: Some(10),
+        stream_retry_delay_ms: Some(500),
+        stream_retry_backoff: crate::model_provider_info::StreamRetryBackoff::Fixed,
         stream_idle_timeout_ms: Some(300_000),
         websocket_connect_timeout_ms: Some(15_000),
         requires_openai_auth: false,

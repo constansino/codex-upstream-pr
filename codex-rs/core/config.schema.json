@@ -878,6 +878,21 @@
           "minimum": 0.0,
           "type": "integer"
         },
+        "stream_retry_backoff": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/StreamRetryBackoff"
+            }
+          ],
+          "default": "exponential",
+          "description": "How the delay between stream reconnection attempts should evolve over time."
+        },
+        "stream_retry_delay_ms": {
+          "description": "Base delay (in milliseconds) between stream reconnection attempts.",
+          "format": "uint64",
+          "minimum": 0.0,
+          "type": "integer"
+        },
         "stream_max_retries": {
           "description": "Number of times to retry reconnecting a dropped streaming response before failing.",
           "format": "uint64",
@@ -1826,6 +1841,14 @@
         }
       },
       "type": "object"
+    },
+    "StreamRetryBackoff": {
+      "default": "exponential",
+      "enum": [
+        "exponential",
+        "fixed"
+      ],
+      "type": "string"
     },
     "WireApi": {
       "description": "Wire protocol that the provider speaks.",
